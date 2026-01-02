@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التحقق من الهوية</title>
+  <link href="fonts.googleapis.com" rel="stylesheet">
+  <style>
+    body { margin: 0; font-family: 'Cairo', sans-serif; background: #241c1e; color: white; overflow-x: hidden; }
+    
+    /* شاشة كلمة السر */
+    .password-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #241c1e; display: flex; justify-content: center; align-items: center; z-index: 100; }
+    .password-content { background: white; padding: 30px; border-radius: 20px; text-align: center; max-width: 400px; width: 90%; color: #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    .password-input { width: 80%; padding: 12px; border: 2px solid #ffb7c5; border-radius: 10px; margin-bottom: 15px; text-align: center; font-size: 20px; font-weight: bold; }
+    .submit-btn { background: #3f1e2a; color: white; border: none; padding: 12px 25px; border-radius: 10px; cursor: pointer; font-size: 18px; font-weight: bold; width: 100%; }
+    
+    /* شاشة ترحيب */
+    .welcome-screen { display: none; height: 100vh; justify-content: center; align-items: center; font-size: 22px; font-family: 'Dancing Script', cursive; background: #fff0f5; color: #2e1921; }
+    
+    /* المحتوى الرئيسي */
+    .main-content { 
+        display: none; 
+        padding: 40px; 
+        text-align: center; 
+        line-height: 1.6; 
+        animation: fadeIn 1s;
+        font-size: 19px; /* حجم خط كبير للمحتوى العام */
+        font-weight: bold; /* خط عريض */
+    }
+    
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    
+    hr { border: 0; border-top: 2px dotted #ffb7c5; margin: 30px 0; }
+    
+    .acc-box { 
+        background: rgba(255,255,255,0.1); 
+        padding: 20px; 
+        border-radius: 15px; 
+        margin: 15px 0; 
+        border: 1px solid rgba(255,183,197,0.3);
+    }
+
+    h2 { color: #ffb7c5; font-size: 32px; margin-bottom: 20px; }
+    h3 { color: #ffb7c5; font-size: 26px; margin-top: 0; text-decoration: underline; }
+    
+    .data-text { color: #ffffff; margin: 10px 0; letter-spacing: 1px; }
+  </style>
+</head>
+<body>
+
+  <div class="password-modal" id="passwordModal">
+    <div class="password-content">
+      <h2 style="font-family: 'Dancing Script'; color: #3f1e2a; margin-top:0;">Enter Secret Code</h2>
+      <input type="password" class="password-input" id="passwordInput" placeholder="اكتب كلمة السر هنا">
+      <button class="submit-btn" id="submitPassword">دخول</button>
+    </div>
+  </div>
+
+  <div class="welcome-screen" id="welcomeScreen">
+    <h1>Welcome, Roua 🌸</h1>
+  </div>
+
+  <div class="main-content" id="mainContent"></div>
+
+  <script>
+    // مصفوفة الأرقام المخفية
+    const secretMessage = [1571, 1607, 1604, 1575, 32, 1585, 1572, 1609, 32, 1548, 32, 1588, 1608, 32, 1585, 1571, 1610, 1603, 32, 1576, 1584, 1610, 32, 1575, 1604, 1605, 1601, 1575, 1580, 1571, 1607];
+    
+    function decrypt(arr) {
+        return arr.map(code => String.fromCharCode(code)).join('');
+    }
+
+    const passwordInput = document.getElementById('passwordInput');
+    const submitPassword = document.getElementById('submitPassword');
+
+    submitPassword.addEventListener('click', () => {
+      if (passwordInput.value === 'زبادي') {
+        document.getElementById('passwordModal').style.display = 'none';
+        const welcome = document.getElementById('welcomeScreen');
+        welcome.style.display = 'flex';
+
+        setTimeout(() => {
+          welcome.style.display = 'none';
+          const main = document.getElementById('mainContent');
+          
+          main.innerHTML = `
+            <h2>🎉 تم فتح المحتوى بنجاح!</h2>
+            <p>${decrypt(secretMessage)}</p>
+            <p>جيت لك بذي الطريقه لانه ادري اهلك هم هكروك. سويت مخاطره شوي، لهذا السبب جيت بحساب بنت وبموقع فيه باسورد لانه لو الجوال مراقب محد راح يقدر يدخل إلا بكلمة السر.</p>
+            <p>اطمني كل شيء راح يمر بخير ان شاء الله، فقط لا تتسرعي في اتخاذ القرارات واهدأي وتوكلي على الله.</p>
+            <p> ولا تسنين انه عندك حسابك الثاني </p>
+            <p> انت مو لوحدك </p>
+            <hr>
+            
+            <div class="acc-box">
+              <h3>حساب ديسكورد الثاني</h3>
+              <p class="data-text">الايميل: otaukoanime74@gmail.com</p>
+              <p class="data-text">الباسورد: zeyad11210</p>
+              <p class="data-text">كود الدخول: 2qk5-ray9</p>
+            </div>
+
+            <div class="acc-box">
+              <h3>حساب إنستقرام</h3>
+              <p class="data-text">اليوزر: zaid_11900</p>
+              <p class="data-text">الباسورد: Zeyad_11210</p>
+            </div>
+
+            <hr>
+
+            <div class="acc-box">
+              <h3>حسابي الأساسي ديسكورد</h3>
+              <p class="data-text">zeyadahmed11210@gmail.com</p>
+              <p class="data-text">Qu_114@Tw_10@Is</p>
+              <p class="data-text">الكود: h2ivzuyj</p>
+            </div>
+
+            <div class="acc-box">
+              <h3>حسابي الأساسي انستا</h3>
+              <p class="data-text">zeyad_11210</p>
+              <p class="data-text">Qu_114@Tw_10@Is_63</p>
+            </div>
+          `;
+          main.style.display = 'block';
+        }, 2000);
+      } else {
+        alert("كلمة السر خاطئة!");
+        passwordInput.value = '';
+      }
+    });
+
+    passwordInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') submitPassword.click();
+    });
+  </script>
+</body>
+</html>
